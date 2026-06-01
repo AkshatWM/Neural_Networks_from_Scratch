@@ -8,3 +8,4 @@ A from-scratch exploration of language models, starting with simple n-grams and 
 * BPE tokenizer
 * RNN
 * LSTM
+* GRU

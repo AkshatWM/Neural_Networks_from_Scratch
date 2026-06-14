@@ -88,7 +88,7 @@ class LSTMLanguageModel(nn.Module):
         logits = torch.stack(logits_list, dim = 1)
         return logits, (h_t, c_t)
     
-#Adjustable knobs
+#Hyperparameters
 vocab_size = 1024
 embedding_dim = 42
 hidden_size = 150

@@ -19,6 +19,7 @@ n-grams → MLP → RNN → LSTM → GRU → Transformer → GPT
 * RNN
 * LSTM
 * GRU
+* Transformer(GPT)
 
 ## Installation
 

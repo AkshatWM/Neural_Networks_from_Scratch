@@ -96,7 +96,7 @@ class GRULanguageModel(nn.Module):
 
         return logits, h_prev
 
-#Adjustable knobs
+#Hyperparameters
 vocab_size = 1024
 embedding_dim = 42
 hidden_size = 150

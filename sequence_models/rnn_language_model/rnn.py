@@ -73,7 +73,7 @@ class RNNLanguageModel(nn.Module):
         logits = torch.stack(outputs, dim = 1)
         return logits
 
-#Adjustable knobs
+#Hyperparameters
 vocab_size = 1024
 embedding_dim = 42
 hidden_size = 150

@@ -21,6 +21,11 @@ n-grams → MLP → RNN → LSTM → GRU → Transformer → GPT
 * GRU
 * Transformer(GPT)
 
+> **Note:** The BPE tokenizer in `my_tokenizer/` has a standalone Rust
+> counterpart, written from the same [minbpe](https://github.com/karpathy/minbpe)
+> baseline but roughly 11.7x faster. It lives in its own repository so it can be
+> built and installed independently: [AkshatWM/bpetokenizer](https://github.com/AkshatWM/bpetokenizer).
+
 ## Installation
 
 Clone the repository:

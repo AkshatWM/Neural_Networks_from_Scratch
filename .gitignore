@@ -13,3 +13,5 @@ dist/
 # OS
 .DS_Store
 Thumbs.db
+
+model_export.py

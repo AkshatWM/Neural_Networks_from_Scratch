@@ -15,3 +15,7 @@ dist/
 Thumbs.db
 
 model_export.py
+
+# Large generated/downloaded datasets (reproducible; see transformers/gpt/pre_encoding.py)
+datasets/TinyStoriesV2-GPT4-train.txt
+datasets/train.bin

@@ -5,6 +5,7 @@ from pathlib import Path
 import torch
 import torch.nn.functional as F
 from bpe_tokenizer import RegexTokenizer
+from safetensors.torch import load_file
 from torch import nn, optim
 
 
@@ -13,7 +14,7 @@ from torch import nn, optim
 class GPTConfig:
     vocab_size: int = 8192
     block_size: int = 256
-    n_layer: int = 6
+    n_layer: int = 8
     n_head: int = 6
     n_embd: int = 384
     dropout: float = 0.1
@@ -26,8 +27,8 @@ class TrainConfig:
     batch_size: int = 16
     max_lr: float = 4e-4
     min_lr: float = 3e-5
-    warmup_steps: int = 150
-    max_steps: int = 1000
+    warmup_steps: int = 500
+    max_steps: int = 10000
     weight_decay: float = 0.1
     eval_iters: int = 25
 
@@ -295,14 +296,21 @@ tokenizer = RegexTokenizer()
 tokenizer_path = PROJECT_ROOT / "checkpoints" / "tokenizer" / "tok_v2_ts_50mb.model"
 tokenizer.load(tokenizer_path)
 
-model_path = PROJECT_ROOT / "checkpoints" / "models" / "base_v2_ck1_1000step.pt"
+model_path = PROJECT_ROOT / "checkpoints" / "models" / "base_v2.1_8L_10k.safetensors"
 model_config = GPTConfig()
 train_config = TrainConfig()
 model = GPT(model_config).to(device)
-ckpt = torch.load(model_path, map_location=device, weights_only=True)
 
-model.load_state_dict(ckpt["model"])
+# only for loading smol_gpt_v2.1 weights (otherwise load_model() can be normally used)
+state_dict = load_file(model_path)
+# Strip "_orig_mod." prefix added by torch.compile during Colab training
+clean_state_dict = {k.removeprefix("_orig_mod."): v for k, v in state_dict.items()}
+model.load_state_dict(clean_state_dict, strict=False)
 model.eval()
+
+# for laoding the weights normally through a .pt format
+# ckpt = torch.load(model_path, map_location=device, weights_only=True)
+# model.load_state_dict(ckpt["model"])
 
 with torch.inference_mode():
     generate(max_tokens=300)
